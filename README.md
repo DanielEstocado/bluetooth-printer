@@ -1,50 +1,86 @@
-# Welcome to your Expo app 👋
+# 📱 Android Development Setup for Building the Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## ✅ Prerequisites
 
-## Get started
+### 1. Install Android Studio
+🔗 [Download here](https://developer.android.com/studio)
 
-1. Install dependencies
+- Install **SDK** and **Platform Tools** during setup.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+### 2. Install Java Development Kit (JDK)
+🔗 [Temurin JDK (Recommended)](https://adoptium.net/en-GB/temurin/releases/)
 
-   ```bash
-   npx expo start
-   ```
+- Suggested version: `JDK 17`
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### 3. Set Up Environment Variables
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+#### a. Add `ANDROID_HOME`
+- Create a new **System Variable**:
+  - **Name:** `ANDROID_HOME`
+  - **Value:**  
+    Example:  
+    ```
+    C:\Users\Admin\AppData\Local\Android\Sdk
+    ```
 
-## Get a fresh project
+#### b. Add `JAVA_HOME`
+- Create a new **System Variable**:
+  - **Name:** `JAVA_HOME`
+  - **Value:**  
+    Example:  
+    ```
+    C:\Program Files\Eclipse Adoptium\jdk-17.x.x
+    ```
 
-When you're ready, run:
+#### c. Update `Path` Variable
+Add the following **to your system `Path`**:
 
-```bash
-npm run reset-project
+```
+%ANDROID_HOME%\platform-tools
+%ANDROID_HOME%\emulator
+%ANDROID_HOME%\tools
+%ANDROID_HOME%\tools\bin
+%JAVA_HOME%\bin
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🧪 Validate Setup
 
-To learn more about developing your project with Expo, look at the following resources:
+Open a new terminal and run:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+java -version
+javac -version
+adb devices
+```
 
-## Join the community
+- You should see versions of Java and your connected Android device listed (if plugged in + USB debugging enabled).
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🚀 Run Your App
+
+Use this to run your Expo or React Native app on a real Android device:
+
+```bash
+npx expo run:android
+```
+
+> Make sure your phone is plugged in, with **Developer Mode** and **USB Debugging** enabled.
+
+---
+
+## 🛠️ Troubleshooting
+
+- If `adb devices` returns nothing, make sure:
+  - USB debugging is enabled on your phone
+  - You've allowed the PC when prompted on the device
+  - Your USB cable supports data transfer
+- Restart terminal after setting environment variables.
+
+---
